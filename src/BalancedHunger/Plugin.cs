@@ -35,20 +35,11 @@ public partial class Plugin : BaseUnityPlugin
         float old = __result;
 #endif
 
-        float multiplier = playerCount switch
-        {
-            5 => (float)TARGET_PLAYER_COUNT / 5f,
-            6 => (float)TARGET_PLAYER_COUNT / 6f,
-            7 => (float)TARGET_PLAYER_COUNT / 7f,
-            8 => (float)TARGET_PLAYER_COUNT / 8f,
-            9 => (float)TARGET_PLAYER_COUNT / 9f,
-            10 => (float)TARGET_PLAYER_COUNT / 10f,
-            11 => (float)TARGET_PLAYER_COUNT / 11f,
-            12 => (float)TARGET_PLAYER_COUNT / 12f,
-            _ => (float)TARGET_PLAYER_COUNT / PhotonNetwork.PlayerList.Length
-        };
-
-        __result *= multiplier;
+	if (playerCount <= 4)
+	{
+		return;
+	}
+	__result *= ((playerCount <= 8) ? (1f / ((float)playerCount * 0.25f)) : (4f / (float)playerCount));
 
 #if DEBUG
         Log.LogInfo($"[Balanced Hunger] Changed from {old:F3} to {__result:F3}");
